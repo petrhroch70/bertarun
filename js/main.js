@@ -90,7 +90,6 @@ const HOOKS = {
     Overworld.setFlag('npc_gone_sima');
   },
   startDuel() {
-    Overworld.setFlag('npc_gone_martin_dark');
     gameState = 'battle';
     Overworld.locked = true;
     Battle.start(['lancer_martin'], 'duel', { noFlee: true });
@@ -101,7 +100,6 @@ const HOOKS = {
     showFollowupDialogueArray(['* Matěj tops off your snack supply. (+2 items)']);
   },
   startBoss() {
-    Overworld.setFlag('npc_gone_sub_teacher_npc');
     gameState = 'battle';
     Overworld.locked = true;
     Battle.start(['sub_teacher'], 'boss', { noFlee: true });
@@ -125,10 +123,14 @@ function onBattleEnd(result, info) {
   Overworld.locked = false;
   if (result === 'lose') { gameState = 'gameover'; return; }
   gameState = 'overworld';
+  Overworld.resumeMusic();
   if (result === 'win') {
+    // The NPC leaves only after a win. After a loss it must stay on the map, or the story cannot be finished.
     if (info.kind === 'duel') {
+      Overworld.setFlag('npc_gone_martin_dark');
       showDialogue('__duel_after');
     } else if (info.kind === 'boss') {
+      Overworld.setFlag('npc_gone_sub_teacher_npc');
       Overworld.setFlag('npc_gone_dan_caged');
       showDialogue('ending');
     }
@@ -185,7 +187,7 @@ function drawTitle() {
 function updateGameOver(dt) {
   if (Input.wasPressed('confirm')) {
     Audio2.sfx('confirm');
-    ITEMS[0].count = 3;
+    ITEMS[0].count = Math.max(ITEMS[0].count, 3);
     gameState = 'overworld';
     Overworld.setRoom('dark_hall', 9, 11, 'up');
   }

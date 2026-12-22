@@ -39,8 +39,10 @@ const Overworld = (function () {
     }
     trail = [];
     encounterCooldown = 30;
-    Audio2.playTrack(room.music === 'boss' ? 'boss' : room.music);
+    resumeMusic();
   }
+
+  function resumeMusic() { Audio2.playTrack(ROOMS[roomId].music); }
 
   function currentRoom() { return ROOMS[roomId]; }
 
@@ -120,8 +122,10 @@ const Overworld = (function () {
     if (dir) player.facing = dir;
 
     if (dx !== 0 || dy !== 0) {
-      const nx = player.x + dx * SPEED;
-      const ny = player.y + dy * SPEED;
+      // Same walking speed on every display: SPEED is pixels per 1/60 s.
+      const step = SPEED * Math.min(dt / (1000 / 60), 2);
+      const nx = player.x + dx * step;
+      const ny = player.y + dy * step;
       if (canStandAt(nx, player.y)) player.x = nx;
       if (canStandAt(player.x, ny)) player.y = ny;
 
@@ -227,7 +231,7 @@ const Overworld = (function () {
 
   return {
     init, update, draw, setRoom, joinParty, hasJoined, getParty,
-    setFlag, getFlag,
+    setFlag, getFlag, resumeMusic,
     get locked() { return locked; }, set locked(v) { locked = v; },
     get player() { return player; },
     get roomId() { return roomId; },

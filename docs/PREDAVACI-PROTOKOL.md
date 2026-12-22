@@ -11,7 +11,7 @@ Bertarune, parodická hra pro Berta. Hotová, bez nasazení, veřejný repozitá
 
 ## 2. Ověřeno při předání
 
-Kód jen přečten (asi 1 900 řádků), hra se nespouštěla. Spuštění: `python3 -m http.server 8000`.
+Hra spuštěna v prohlížeči bez chyb. Zkoušena prohra a výhra s bossem i Martinem a ovládání nabídky v souboji; celý příběh jsem neprošla od začátku do konce. Spuštění: `python3 -m http.server 8000`.
 
 ## 3. Architektura
 
@@ -21,6 +21,14 @@ Kód jen přečten (asi 1 900 řádků), hra se nespouštěla. Spuštění: `pyt
 
 Grafika a hudba jsou vlastní, nic nepřebírat z Deltarune ani Undertale. Repozitář je veřejný: žádná příjmení, fotografie ani údaje o dětech.
 
-## 5. První úkol pro Gemini
+## 5. Opraveno při předání
+
+1. **Po prohře s bossem nebo Martinem postava zmizela a hra nešla dohrát.** Teď zmizí až po výhře.
+2. Nabídka v souboji je svislá, ale fungovaly jen šipky vlevo a vpravo. Fungují i nahoru a dolů.
+3. Po souboji se vrátí hudba místnosti.
+4. Rychlost chůze už nezávisí na obnovovací frekvenci monitoru.
+5. Po přepnutí okna se nezasekne držená klávesa. Zásoba svačin se po prohře nesnižuje.
+
+## 6. První úkol pro Gemini
 
 **Zkouška nanečisto celého postupu:** spustit hru, zahrát první souboj, navrhnout jedno malé vylepšení, po schválení ho udělat ve větvi `gemini/…` a otevřít pull request.
