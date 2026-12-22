@@ -126,8 +126,9 @@ const Battle = (function () {
   const MENU_OPTIONS = ['FIGHT', 'ACT', 'ITEM', 'MERCY'];
   function updateMenu() {
     if (allies.length === 0 || currentAllyIdx >= actingAllyOrder.length) { phase = 'enemyturn'; startEnemyTurn(); return; }
-    if (Input.wasPressed('left')) { menuIdx = (menuIdx + 3) % 4; Audio2.sfx('select'); }
-    if (Input.wasPressed('right')) { menuIdx = (menuIdx + 1) % 4; Audio2.sfx('select'); }
+    // The menu is drawn as a column, so up/down must work too.
+    if (Input.wasPressed('left') || Input.wasPressed('up')) { menuIdx = (menuIdx + 3) % 4; Audio2.sfx('select'); }
+    if (Input.wasPressed('right') || Input.wasPressed('down')) { menuIdx = (menuIdx + 1) % 4; Audio2.sfx('select'); }
     if (Input.wasPressed('confirm')) {
       Audio2.sfx('confirm');
       const opt = MENU_OPTIONS[menuIdx];

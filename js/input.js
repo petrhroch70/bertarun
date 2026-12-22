@@ -28,6 +28,9 @@ const Input = (function () {
     if (action) held.delete(action);
   });
 
+  // Alt+Tab while holding a key: the browser never sends keyup, so release everything.
+  window.addEventListener('blur', () => held.clear());
+
   function isDown(action) { return held.has(action); }
   function wasPressed(action) { return pressedThisFrame.has(action); }
   function endFrame() { pressedThisFrame.clear(); }
