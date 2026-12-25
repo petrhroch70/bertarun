@@ -7,7 +7,7 @@
 
 ## 1. Účel a stav
 
-Bertarune, parodická hra pro Berta. Hotová, bez nasazení, veřejný repozitář. Výchozí větev `claude/deltarune-parody-bert-61k70j`, commit `97e00d9` (11. 9. 2026).
+Bertarune, parodická hra pro Berta. Hotová, bez nasazení, veřejný repozitář. Výchozí větev `main`, commit `97e00d9` (11. 9. 2026).
 
 ## 2. Ověřeno při předání
 

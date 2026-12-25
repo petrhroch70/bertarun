@@ -1,6 +1,6 @@
 # Bertarune: Pokyny pro agenty
 
-**Stav:** hotová hra, bez nasazení. **Kde běží:** spouští se místně. **Ostrá větev:** `claude/deltarune-parody-bert-61k70j`.
+**Stav:** hotová hra, bez nasazení. **Kde běží:** spouští se místně. **Ostrá větev:** `main`.
 
 ## Čti v tomto pořadí
 
@@ -22,7 +22,7 @@ python3 -m http.server 8000
 
 1. Stáhni aktuální stav, zkontroluj otevřené větve a pull requesty.
 2. Popiš návrh a dopad, počkej na schválení od Petra Hrocha. Potom pracuj samostatně v jeho rozsahu.
-3. Větev `gemini/<ukol>` z `claude/deltarune-parody-bert-61k70j`, nikdy přímý push do `claude/deltarune-parody-bert-61k70j`.
+3. Větev `gemini/<ukol>` z `main`, nikdy přímý push do `main`.
 4. Spusť testy a sestavení. Uváděj jen výsledky, které jsi viděl.
 5. Pull request: co, proč, jak ověřeno, co zbývá, jak vrátit. Slučuje Petr, nebo ty na jeho výslovný pokyn.
 6. Když změna mění stav projektu, uprav i `docs/PREDAVACI-PROTOKOL.md`.
